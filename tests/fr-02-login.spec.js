@@ -1,5 +1,6 @@
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
+const { setTimeout: delay } = require('node:timers/promises');
 const { test: base, expect } = require('@playwright/test');
 const data = require('../test-data/fr-02-login.json');
 
@@ -120,7 +121,7 @@ test.describe('FR-02 — Biểu mẫu và phiên đăng nhập', () => {
       if (scenario.check === 'persistedSession') {
         const [profileResponse] = await Promise.all([
           page.waitForResponse((res) => new URL(res.url()).pathname === profilePath && res.request().method() === 'GET'),
-          page.reload(),
+          page.reload({ waitUntil: 'domcontentloaded' }),
         ]);
         expect(profileResponse.status()).toBe(200);
         expect((await profileResponse.json()).email).toBe(account.email);
@@ -166,4 +167,59 @@ test.describe('FR-02 — Dữ liệu đăng nhập và trạng thái tài khoả
       }
     });
   }
+});
+
+test.describe('FR-02 — Ngưỡng và thời hạn khóa', () => {
+  for (const scenario of data.thresholdCases) {
+    test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+      test.info().annotations.push({ type: 'HW02', description: scenario.id });
+      const login = await openForm(page);
+      const account = accountFor(db, scenario);
+
+      for (const [index, expected] of scenario.steps.entries()) {
+        const before = loginState(db, account);
+        const response = await submitLogin(page, login, account.email, scenario.wrongPassword);
+        await expectRejected(page, response);
+        await expect.poll(() => loginState(db, account), { timeout: 2_000 }).not.toEqual(before);
+        const actual = loginState(db, account);
+        expect.soft(actual.attempts, `Bộ đếm sau lần sai thứ ${index + 1}`).toBe(expected.attempts);
+        // Stop the sequence if actual lockout prevents testing the intended next transition.
+        expect(actual.lockedUntil !== null, `Trạng thái khóa sau lần sai thứ ${index + 1}`).toBe(expected.locked);
+      }
+
+      const correctPassword = await submitLogin(page, login, account.email, account.password);
+      if (scenario.expectedAfter === 'signedIn') {
+        await expectSession(page, correctPassword, account);
+      } else {
+        await expectRejected(page, correctPassword);
+      }
+    });
+  }
+
+  const scenario = data.durationCase;
+  test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+    test.setTimeout((scenario.retryAfterSeconds + 20) * 1000);
+    test.info().annotations.push({ type: 'HW02', description: scenario.id });
+    const login = await openForm(page);
+    const account = accountFor(db, scenario);
+
+    const before = Date.now();
+    const response = await submitLogin(page, login, account.email, scenario.wrongPassword);
+    const after = Date.now();
+    await expectRejected(page, response);
+    await expect.poll(() => loginState(db, account).lockedUntil, { timeout: 2_000 }).toEqual(expect.any(String));
+    const lockEndsAt = Date.parse(loginState(db, account).lockedUntil);
+    const expectedMs = scenario.expectedLockSeconds * 1000;
+    const minMs = lockEndsAt - after;
+    const maxMs = lockEndsAt - before;
+    const duration = `${minMs}–${maxMs} ms`;
+    test.info().annotations.push({ type: 'Khoảng thời gian khóa quan sát được', description: duration });
+    expect.soft(minMs <= expectedMs && expectedMs <= maxMs, `Thời hạn khóa quan sát được ${duration}, mong đợi ${expectedMs} ms`).toBe(true);
+
+    // Measure the specified elapsed time on the real server clock.
+    const retryAt = after + scenario.retryAfterSeconds * 1000;
+    await delay(Math.max(0, retryAt - Date.now()));
+    const correctPassword = await submitLogin(page, login, account.email, account.password);
+    await expectSession(page, correctPassword, account);
+  });
 });

@@ -93,5 +93,29 @@
       "account": { "password": "Ab1!" },
       "attempts": [{ "outcome": "signedIn" }]
     }
-  ]
+  ],
+  "thresholdCases": [
+    {
+      "id": "A-FR02-BVA-012",
+      "title": "Sau hai lần sai tài khoản còn đăng nhập được",
+      "wrongPassword": "Wrong123!",
+      "steps": [{ "attempts": 1, "locked": false }, { "attempts": 2, "locked": false }],
+      "expectedAfter": "signedIn"
+    },
+    {
+      "id": "A-FR02-BVA-013",
+      "title": "Khóa ở lần sai thứ ba và từ chối mật khẩu đúng khi còn khóa",
+      "wrongPassword": "Wrong123!",
+      "steps": [{ "attempts": 1, "locked": false }, { "attempts": 2, "locked": false }, { "attempts": 3, "locked": true }],
+      "expectedAfter": "rejected"
+    }
+  ],
+  "durationCase": {
+    "id": "A-FR02-DIAG-001",
+    "title": "Khóa 30 giây và đăng nhập lại sau 31 giây",
+    "account": { "attempts": 2 },
+    "wrongPassword": "Wrong123!",
+    "expectedLockSeconds": 30,
+    "retryAfterSeconds": 31
+  }
 }
