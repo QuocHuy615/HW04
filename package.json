@@ -2,7 +2,10 @@
   "name": "hw04-eshop-automation",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "test:fr-02": "node scripts/run-fr-02.js" },
+  "scripts": {
+    "test:fr-02": "node scripts/run-fr-02.js",
+    "test:fr-08": "node scripts/run-feature.js fr-08"
+  },
   "engines": { "node": ">=22.13.0" },
   "devDependencies": { "@playwright/test": "1.65.1" }
 }

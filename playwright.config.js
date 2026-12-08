@@ -3,11 +3,12 @@ const { defineConfig } = require('@playwright/test');
 
 const sandbox = process.env.HW04_SUT_SANDBOX;
 const runAt = process.env.HW04_RUN_AT;
+const feature = process.env.HW04_FEATURE;
 const runBy = 'Run by: 23120272';
 const baseURL = 'http://127.0.0.1:5173';
 
-if (!sandbox || !runAt) {
-  throw new Error('Use npm run test:fr-02 to start an isolated EShop and generate run metadata.');
+if (!sandbox || !runAt || !feature) {
+  throw new Error('Use npm run test:fr-02 or npm run test:fr-08 to start an isolated EShop.');
 }
 
 module.exports = defineConfig({
@@ -20,7 +21,7 @@ module.exports = defineConfig({
   reporter: [
     ['list'],
     ['html', {
-      title: ['HW04 FR-02', runBy, runAt].join(' | '),
+      title: [`HW04 ${feature}`, runBy, runAt].join(' | '),
       outputFolder: process.env.HW04_REPORT_DIR,
       open: 'never',
     }],
