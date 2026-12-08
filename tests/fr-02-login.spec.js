@@ -123,11 +123,19 @@ test.describe('FR-02 — Biểu mẫu và phiên đăng nhập', () => {
           page.waitForResponse((res) => new URL(res.url()).pathname === profilePath && res.request().method() === 'GET'),
           page.reload({ waitUntil: 'domcontentloaded' }),
         ]);
-        expect(profileResponse.status()).toBe(200);
-        expect((await profileResponse.json()).email).toBe(account.email);
+        const profileStatus = profileResponse.status();
+        expect(scenario.expected.profileStatuses, 'Phản hồi hồ sơ khi tải lại').toContain(profileStatus);
         const headers = await profileResponse.request().allHeaders();
+        // A 304 has no JSON body. The rendered profile verifies the representation in either case.
+        if (profileStatus === 200) {
+          expect((await profileResponse.json()).email).toBe(account.email);
+        }
         expect(headers.authorization === `Bearer ${token}`, 'Yêu cầu hồ sơ gửi đúng Bearer JWT').toBe(true);
-        await expect(page.getByRole('navigation').getByText(`Chào, ${account.name}`, { exact: true })).toBeVisible();
+        expect(await page.evaluate((savedToken) => localStorage.getItem('token') === savedToken, token), 'JWT giữ nguyên sau tải lại').toBe(true);
+        await page.getByRole('navigation').getByRole('link', { name: `Chào, ${account.name}`, exact: true }).click();
+        await expect(page).toHaveURL('/profile');
+        await expect(page.getByRole('main').getByText('Email (Không đổi)', { exact: true }).locator('..').locator('input'))
+          .toHaveValue(account.email);
       }
     });
   }

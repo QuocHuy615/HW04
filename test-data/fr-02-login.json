@@ -41,7 +41,8 @@
     {
       "id": "A-FR02-DT-021",
       "title": "Dùng JWT đã lưu để đọc hồ sơ sau tải lại",
-      "check": "persistedSession"
+      "check": "persistedSession",
+      "expected": { "profileStatuses": [200, 304] }
     }
   ],
   "accountCases": [

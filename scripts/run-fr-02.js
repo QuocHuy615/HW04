@@ -2,15 +2,20 @@ const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { parseArgs } = require('node:util');
 
 const root = path.resolve(__dirname, '..');
 const sut = path.resolve(process.env.ESHOP_SUT_DIR || path.join(root, '..', 'eshop-sut'));
 const browsers = ['chromium', 'firefox', 'webkit'];
-const args = process.argv.slice(2);
-const smoke = args.includes('--smoke');
-const requested = args.filter((arg) => arg !== '--smoke');
+const { values: { smoke, case: caseId }, positionals: requested } = parseArgs({
+  options: { smoke: { type: 'boolean' }, case: { type: 'string' } },
+  allowPositionals: true,
+});
 if (requested.length > 1 || requested.some((browser) => !browsers.includes(browser))) {
   throw new Error('Usage: npm run test:fr-02 -- [chromium|firefox|webkit] [--smoke]');
+}
+if (caseId && (!smoke || !/^A-FR02-(DT|BVA|DIAG)-\d{3}$/.test(caseId))) {
+  throw new Error('Provide a HW02 case ID with --case and use it together with --smoke.');
 }
 
 const components = {
@@ -49,9 +54,11 @@ for (const browser of requested.length ? requested : browsers) {
     const report = path.join(reportBase, 'fr-02', browser, runId);
     console.log([browser, runAt, report].join(' | '));
 
-    const result = spawnSync(process.execPath, [
+    const cli = [
       require.resolve('@playwright/test/cli'), 'test', 'tests/fr-02-login.spec.js', '--project', browser,
-    ], {
+    ];
+    if (caseId) cli.push('--grep', caseId);
+    const result = spawnSync(process.execPath, cli, {
       cwd: root,
       stdio: 'inherit',
       env: {
