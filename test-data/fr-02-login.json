@@ -1,0 +1,46 @@
+{
+  "account": {
+    "name": "HW04 FR02 User",
+    "password": "Test1234!",
+    "emailForValidation": "form-input@example.invalid"
+  },
+  "formCases": [
+    {
+      "id": "A-FR02-DT-002",
+      "title": "Đăng nhập đúng và lưu JWT",
+      "check": "signIn"
+    },
+    {
+      "id": "A-FR02-DT-007",
+      "title": "Ô email dùng type=email",
+      "check": "emailType",
+      "expected": { "type": "email" }
+    },
+    {
+      "id": "A-FR02-DT-008",
+      "title": "HTML5 chặn email sai định dạng",
+      "check": "nativeValidation",
+      "input": { "email": "abc" },
+      "expected": { "field": "email", "reason": "typeMismatch" }
+    },
+    {
+      "id": "A-FR02-DT-009",
+      "title": "Bắt buộc nhập email",
+      "check": "nativeValidation",
+      "input": { "email": "" },
+      "expected": { "field": "email", "reason": "valueMissing" }
+    },
+    {
+      "id": "A-FR02-DT-010",
+      "title": "Bắt buộc nhập mật khẩu",
+      "check": "nativeValidation",
+      "input": { "password": "" },
+      "expected": { "field": "password", "reason": "valueMissing" }
+    },
+    {
+      "id": "A-FR02-DT-021",
+      "title": "Dùng JWT đã lưu để đọc hồ sơ sau tải lại",
+      "check": "persistedSession"
+    }
+  ]
+}
