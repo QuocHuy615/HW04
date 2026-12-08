@@ -1,0 +1,8 @@
+HW04 — Git commit log
+
+Lệnh: git log --date=iso-strict --format="%h %ad %s" -- "tests/*.spec.js"
+
+e8540fd 2026-12-08T22:07:52+07:00 test(fr-02): verify restored session across cache responses
+f679ad8 2026-12-08T22:01:17+07:00 test(fr-02): verify lockout threshold and duration
+1d74a23 2026-12-08T21:59:23+07:00 test(fr-02): cover credential partitions and account lock states
+4ea631c 2026-12-08T21:58:01+07:00 test(fr-02): automate login form and session cases
