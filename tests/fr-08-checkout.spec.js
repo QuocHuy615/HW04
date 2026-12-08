@@ -117,6 +117,20 @@ function userOrders(db, account) {
 
 const numberOfOrders = (db) => db.prepare('SELECT COUNT(*) AS count FROM orders').get().count;
 
+async function signedInToken(page) {
+  const token = await page.evaluate(() => localStorage.getItem('token'));
+  expect(typeof token === 'string' && token.split('.').length === 3, 'JWT của tài khoản thử').toBe(true);
+  return token;
+}
+
+async function getAccountData(request, endpoint, token) {
+  const response = await request.get(`${backend}${endpoint}`, { headers: { Authorization: `Bearer ${token}` } });
+  expect(response.status(), `Đọc ${endpoint}`).toBe(200);
+  return response.json();
+}
+
+const orderHistory = (request, token) => getAccountData(request, '/api/orders/my-orders', token);
+
 function expectNewOrder(db, account, orderId, amount, before) {
   expect(userOrders(db, account), 'Đơn mới thuộc tài khoản và lưu đúng tổng').toEqual([
     ...before,
@@ -206,6 +220,27 @@ test.describe('FR-08 — Điều kiện đăng nhập và xử lý thất bại'
       expect(numberOfOrders(db), 'Không phát sinh đơn').toBe(before);
       await openCart(page);
       await expectCartRows(page, items);
+    });
+  }
+});
+
+test.describe('FR-08 — Đối chiếu lịch sử đơn sau thanh toán Web', () => {
+  for (const scenario of data.historyCases) {
+    test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+      test.info().annotations.push({ type: 'HW02', description: scenario.id });
+      const account = createAccount(db, scenario);
+      const items = itemsFor(db, scenario);
+      await prepareCheckout(page, items, account);
+      const token = await signedInToken(page);
+      const before = await orderHistory(page.request, token);
+
+      const orderId = await submitCheckout(page);
+      const after = await orderHistory(page.request, token);
+      expect(after).toHaveLength(before.length + 1);
+      expect(after.find((order) => order.id === orderId)).toMatchObject({
+        id: orderId, user_id: account.id, total_amount: totalOf(items),
+      });
+      expect(after).toEqual(expect.arrayContaining(before));
     });
   }
 });

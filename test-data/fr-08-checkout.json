@@ -28,5 +28,10 @@
       "cart": "standard", "check": "serverError", "simulatedStatus": 500,
       "simulatedError": "Mô phỏng lỗi trước khi ghi đơn"
     }
+  ],
+  "historyCases": [
+    { "id": "B-FR08-DT-001", "title": "Đơn của giỏ thông thường xuất hiện trong lịch sử đúng tài khoản", "cart": "standard" },
+    { "id": "B-FR08-BVA-002", "title": "Lịch sử lưu tổng đúng của đơn một mặt hàng", "cart": "single" },
+    { "id": "B-FR08-BVA-008", "title": "Lịch sử lưu tổng đúng của đơn nhiều mặt hàng", "cart": "multiple" }
   ]
 }
