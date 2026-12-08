@@ -33,5 +33,13 @@
     { "id": "B-FR08-DT-001", "title": "Đơn của giỏ thông thường xuất hiện trong lịch sử đúng tài khoản", "cart": "standard" },
     { "id": "B-FR08-BVA-002", "title": "Lịch sử lưu tổng đúng của đơn một mặt hàng", "cart": "single" },
     { "id": "B-FR08-BVA-008", "title": "Lịch sử lưu tổng đúng của đơn nhiều mặt hàng", "cart": "multiple" }
+  ],
+  "cartCases": [
+    { "id": "B-FR08-DT-021", "title": "Giỏ Web rỗng sau thanh toán trong cùng phiên", "cart": "standard", "check": "web" },
+    { "id": "B-FR08-DT-022", "title": "Giỏ API rỗng sau khi đặt đơn qua Web", "cart": "standard", "check": "api" },
+    {
+      "id": "B-FR08-DT-024", "title": "Đơn đúng chủ và chỉ xóa giỏ của người mua",
+      "cart": "standard", "check": "isolation", "comparisonCart": "single"
+    }
   ]
 }

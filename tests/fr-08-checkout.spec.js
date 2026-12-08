@@ -130,6 +130,29 @@ async function getAccountData(request, endpoint, token) {
 }
 
 const orderHistory = (request, token) => getAccountData(request, '/api/orders/my-orders', token);
+const apiCart = (request, token) => getAccountData(request, '/api/cart', token);
+
+async function signInFixture(request, account) {
+  const response = await request.post(`${backend}/api/login`, { data: { email: account.email, password: account.password } });
+  expect(response.status(), 'Đăng nhập tài khoản đối chứng').toBe(200);
+  const session = await response.json();
+  expect(session.user.id).toBe(account.id);
+  expect(typeof session.token === 'string' && session.token.split('.').length === 3).toBe(true);
+  return session.token;
+}
+
+async function seedApiCart(request, token, items) {
+  for (const item of items) {
+    const response = await request.post(`${backend}/api/cart`, {
+      headers: { Authorization: `Bearer ${token}` },
+      data: item,
+    });
+    expect(response.status(), 'Chuẩn bị giỏ API').toBe(200);
+  }
+  const cart = await apiCart(request, token);
+  expect(cart).toEqual(items);
+  return cart;
+}
 
 function expectNewOrder(db, account, orderId, amount, before) {
   expect(userOrders(db, account), 'Đơn mới thuộc tài khoản và lưu đúng tổng').toEqual([
@@ -241,6 +264,53 @@ test.describe('FR-08 — Đối chiếu lịch sử đơn sau thanh toán Web', 
         id: orderId, user_id: account.id, total_amount: totalOf(items),
       });
       expect(after).toEqual(expect.arrayContaining(before));
+    });
+  }
+});
+
+test.describe('FR-08 — Xóa giỏ sau thanh toán và cô lập theo tài khoản', () => {
+  for (const scenario of data.cartCases) {
+    test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+      test.info().annotations.push({ type: 'HW02', description: scenario.id });
+      const account = createAccount(db, scenario);
+      const items = itemsFor(db, scenario);
+      await prepareCheckout(page, items, account);
+      const before = userOrders(db, account);
+
+      if (scenario.check === 'web') {
+        const orderId = await submitCheckout(page);
+        expectNewOrder(db, account, orderId, totalOf(items), before);
+        await page.getByRole('button', { name: 'Quay lại trang chủ', exact: true }).click();
+        await openCart(page);
+        await expect(cartRows(page), 'Giỏ Web phải rỗng trong cùng phiên').toHaveCount(0, { timeout: 2_000 });
+        await expect(page.getByRole('heading', { name: 'Giỏ hàng của bạn đang trống', exact: true })).toBeVisible();
+        return;
+      }
+
+      const request = page.request;
+      const buyerToken = await signedInToken(page);
+      await seedApiCart(request, buyerToken, items);
+      if (scenario.check === 'isolation') {
+        const other = createAccount(db, scenario, 'comparison');
+        const otherItems = itemsFor(db, { cart: scenario.comparisonCart });
+        const otherToken = await signInFixture(request, other);
+        const otherCart = await seedApiCart(request, otherToken, otherItems);
+        const insertOrder = db.prepare('INSERT INTO orders (user_id, total_amount, status) VALUES (?, ?, ?)');
+        insertOrder.run(account.id, totalOf(items), 'pending');
+        insertOrder.run(other.id, totalOf(otherItems), 'pending');
+        const priorBuyerOrders = userOrders(db, account);
+        const priorOtherOrders = await orderHistory(request, otherToken);
+        expect(priorOtherOrders).toHaveLength(1);
+
+        const orderId = await submitCheckout(page);
+        expectNewOrder(db, account, orderId, totalOf(items), priorBuyerOrders);
+        expect(await orderHistory(request, otherToken), 'Đơn của tài khoản đối chứng giữ nguyên').toEqual(priorOtherOrders);
+        expect(await apiCart(request, otherToken), 'Giỏ tài khoản đối chứng giữ nguyên').toEqual(otherCart);
+      } else {
+        const orderId = await submitCheckout(page);
+        expectNewOrder(db, account, orderId, totalOf(items), before);
+      }
+      expect(await apiCart(request, buyerToken), 'Giỏ API của người mua phải rỗng').toEqual([]);
     });
   }
 });
