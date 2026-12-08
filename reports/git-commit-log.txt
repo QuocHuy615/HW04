@@ -2,6 +2,10 @@ HW04 — Git commit log
 
 Lệnh: git log --date=iso-strict --format="%h %ad %s" -- "tests/*.spec.js"
 
+41ce482 2026-12-08T22:22:01+07:00 test(fr-08): verify cart clearing and account isolation
+7b7473d 2026-12-08T22:20:40+07:00 test(fr-08): correlate checkout with persisted order history
+e52949c 2026-12-08T22:19:44+07:00 test(fr-08): verify guest checkout and controlled failure behavior
+d7f8f67 2026-12-08T22:18:54+07:00 test(fr-08): automate checkout totals and successful purchases
 e8540fd 2026-12-08T22:07:52+07:00 test(fr-02): verify restored session across cache responses
 f679ad8 2026-12-08T22:01:17+07:00 test(fr-02): verify lockout threshold and duration
 1d74a23 2026-12-08T21:59:23+07:00 test(fr-02): cover credential partitions and account lock states

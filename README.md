@@ -2,7 +2,7 @@
 
 **Sinh viên** Lê Quốc Huy (23120272) · **Lớp** 23-31
 
-Khung bài làm dựa trên [đề HW04](specs/2026.HW04.Automation%20Testing_En.pdf). FR-02 đã được chạy trên ba trình duyệt với Playwright và Playwright HTML Reporter. [Cách tái chạy](tests/README.md#chạy-fr-02).
+Khung bài làm dựa trên [đề HW04](specs/2026.HW04.Automation%20Testing_En.pdf). FR-02 và FR-08 đã được chạy trên ba trình duyệt với Playwright và Playwright HTML Reporter. [Cách tái chạy](tests/README.md).
 
 ## Phạm vi kiểm thử
 
@@ -36,11 +36,11 @@ SUT cục bộ ở `D:\Testing\eshop-sut`. Backend dùng cổng `3000`. Đặc t
 | Chức năng | Ca đã tự động hóa | Ca đã chạy | Passed | Failed | Lượt chạy trình duyệt | Lỗi đã xác minh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | FR-02 | 16 | 16 | 10 | 6 | 3 | 3 |
-| FR-08 | — | — | — | — | — | — |
+| FR-08 | 14 | 14 | 10 | 4 | 3 | 3 |
 | FR-13 | — | — | — | — | — | — |
-| **Tổng hiện tại (1/3 chức năng)** | **16** | **16** | **10** | **6** | **3** | **3** |
+| **Tổng hiện tại (2/3 chức năng)** | **30** | **30** | **20** | **10** | **6** | **6** |
 
-Kết quả của FR-02 giống nhau trên Chromium, Firefox và WebKit. Bảng đếm theo ID ca. Tính theo ca × trình duyệt, có 48 lượt thực thi, gồm 30 Passed và 18 Failed. [Ma trận và báo cáo HTML](reports/main-report.md#5-kết-quả-chạy-đa-trình-duyệt).
+Bảng đếm theo ID ca. Với từng chức năng đã chạy, kết quả theo ID giống nhau trên Chromium, Firefox và WebKit. Tính theo ca × trình duyệt, có 90 lượt thực thi, gồm 60 Passed và 30 Failed. [Ma trận và báo cáo HTML](reports/main-report.md#5-kết-quả-chạy-đa-trình-duyệt).
 
 - **Repo GitHub công khai** [Điền URL khi có repo]
 - **YouTube demo (Unlisted)** [Điền URL sau khi quay]

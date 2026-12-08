@@ -37,7 +37,7 @@ Với FR-02, Codex đối chiếu các ca tại §4.4 của HW02, chuyển chún
 | FR | Ca nguồn HW02 | Case ID HW04 | Script / dữ liệu | Căn cứ cho kết quả mong đợi |
 | --- | --- | --- | --- | --- |
 | FR-02 | 16 ca trong §4.4 của HW02 | Giữ nguyên ID ca nguồn | [Script](../tests/fr-02-login.spec.js) · [JSON](../test-data/fr-02-login.json) | EShop FR-02 và yêu cầu A-R1–A-R8 trong HW02 |
-| FR-08 | | | | |
+| FR-08 | 14 ca trong §5.4 của HW02 | Giữ nguyên ID ca nguồn | [Script](../tests/fr-08-checkout.spec.js) · [JSON](../test-data/fr-08-checkout.json) | EShop FR-08 và các tiêu chí B-R1–B-R7 áp dụng cho ca đã chọn |
 | FR-13 | | | | |
 
 **Mẫu assertion đã dùng** `toHaveURL` kiểm tra điều hướng, `toBeVisible` kiểm tra người dùng hoặc lỗi trên giao diện, `toHaveAttribute` kiểm tra kiểu trường email và so sánh giá trị để kiểm tra phản hồi mạng, JWT, bộ đếm và trạng thái khóa.
@@ -51,22 +51,39 @@ Với FR-02, Codex đối chiếu các ca tại §4.4 của HW02, chuyển chún
 
 Trong `A-FR02-DT-021`, test bắt yêu cầu hồ sơ mà Web tự gửi sau khi tải lại để đối chiếu JWT, sau đó mở Hồ sơ và kiểm tra email trên giao diện. `A-FR02-DT-023` kiểm tra biến thể Web đối với mật khẩu ngắn đã lưu. Các bước sau ngưỡng khóa bất ngờ ở BVA-012/013 dừng tại assertion khóa sớm. DIAG-001 chuẩn bị bộ đếm bằng 2 trên fixture riêng và chờ theo đồng hồ thật để kiểm tra thời hạn độc lập.
 
+### FR-08 — Chuyển ca HW02 thành thao tác Web
+
+Runner dùng cùng Playwright và các phiên bản trình duyệt như FR-02. Giỏ Web được tạo từ giao diện bằng các sản phẩm trong bộ seed, giữ nguyên trạng thái qua điều hướng SPA. Kỳ vọng về tổng tiền được tính từ giá và số lượng trong JSON, với giá fixture được đối chiếu trước khi chạy. Các assertion kiểm tra URL, thông báo giao diện, số dòng và trạng thái có thể chỉnh của trường; các ca đặt hàng đối chiếu thêm đơn đã lưu hoặc lịch sử theo mã đơn trả về.
+
+- DT-006 kiểm tra khách đi qua nút thanh toán từ giỏ và bị yêu cầu đăng nhập. DT-023 dùng duy nhất phản hồi `500` giả lập trước khi yêu cầu ghi đơn tới backend, rồi kiểm tra số đơn và giỏ.
+- DT-001, BVA-002 và BVA-008 đặt đơn qua Web rồi đọc lịch sử bằng JWT của tài khoản thử. DT-022 và DT-024 chuẩn bị giỏ API riêng, đặt đơn qua Web rồi đối chiếu giỏ API. DT-024 kiểm tra cả đơn và giỏ của tài khoản đối chứng.
+- DT-005 kiểm tra thuộc tính có thể nhập của trường tổng. Các ca giá chuẩn chỉ gửi đơn với giá trị mặc định của giỏ, nên kết quả lưu đúng không đủ để kết luận backend tự tính lại tổng. Các ca kiểm thử can thiệp giao dịch và ca khám phá thiếu tiêu chí kết luận nằm ngoài bộ FR-08 này.
+
+| Nhóm ca FR-08 | ID trong HW02 và HTML report | Commit |
+| --- | --- | --- |
+| Tổng kết giỏ và thanh toán hợp lệ | `B-FR08-DT-002/003/004/005`, `B-FR08-BVA-005/011` | `d7f8f67` |
+| Điều kiện đăng nhập và xử lý thất bại | `B-FR08-DT-006/023` | `e52949c` |
+| Đối chiếu lịch sử đơn sau thao tác Web | `B-FR08-DT-001`, `B-FR08-BVA-002/008` | `7b7473d` |
+| Xóa giỏ và cô lập dữ liệu tài khoản | `B-FR08-DT-021/022/024` | `41ce482` |
+
 ## 4. Rà soát script AI và ca chưa tự động hóa
 
 | FR / Case ID | AI viết sai hoặc bỏ sót gì | Nguyên nhân | Sửa đổi do sinh viên thực hiện | Commit / kết quả kiểm chứng lại |
 | --- | --- | --- | --- | --- |
 | FR-02 / `A-FR02-DT-021` | Script AI ban đầu bắt buộc HTTP `200` cho yêu cầu hồ sơ sau reload; Firefox trả `304` dù trang vẫn hiển thị tài khoản. | Kỳ vọng ban đầu dùng mã HTTP làm đại diện cho trạng thái phiên; yêu cầu kiểm thử thực tế là giữ đúng người dùng và gửi Bearer JWT. RFC 9110 §15.4.5 mô tả `304` cho nội dung đã lưu. | Codex cho phép `200/304`, đọc JSON ở `200`, sau đó đối chiếu Bearer JWT, phiên còn lưu và email trong trang Hồ sơ. Chờ sinh viên kiểm tra lại. | `e8540fd` · [Ảnh lượt đầu trên Firefox](../evidence/review/fr-02/firefox-dt-021-initial.png). |
+| FR-08 (chuẩn bị giỏ Web) | Ca checkout cần chứng minh đã có đúng hàng trước khi quan sát tổng tiền và trạng thái giỏ. | HW02 ghi nhận giao diện chi tiết sản phẩm có thể cần thêm một lần bấm. Giỏ Web mất trạng thái khi tải lại toàn trang. | Codex dùng điều hướng trong cùng phiên và đối chiếu các dòng giỏ trước khi xác nhận đặt hàng. Chờ sinh viên rà soát. | `d7f8f67`, `41ce482` |
 
 | FR / Case ID chưa tự động hóa | Trở ngại cụ thể | Căn cứ / phạm vi chưa kiểm chứng |
 | --- | --- | --- |
 | FR-02 — các ca chỉ có ý nghĩa khi gọi API trực tiếp hoặc điều khiển đồng hồ server sát ±1 ms | Phạm vi HW04 FR-02 ưu tiên thao tác UI và kết quả người dùng quan sát được. | HW02 §4.4. Các ca thiếu field trong JSON và BVA-009/010/011 vẫn nằm trong bộ API của HW02. |
+| FR-08 — kiểm tra backend tự tính lại khi nhận dữ liệu can thiệp và các ca EXP | Bộ FR-08 chọn giao dịch Web với dữ liệu danh mục hợp lệ, tình huống từ chối khách và lỗi có kiểm soát. Các ca EXP của HW02 chưa có tiêu chí Pass/Fail rõ. | HW02 §5.4. Không suy ra hành vi khi nhận tổng sai chỉ từ các đơn có tổng mặc định đúng. |
 
 ## 5. Kết quả chạy đa trình duyệt
 
 | FR | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- |
 | FR-02 | [HTML](../evidence/html/fr-02/chromium/2026-12-08T15-07-58-184Z/index.html) · 10 Pass / 6 Fail | [HTML](../evidence/html/fr-02/firefox/2026-12-08T15-08-57-236Z/index.html) · 10 Pass / 6 Fail | [HTML](../evidence/html/fr-02/webkit/2026-12-08T15-10-08-456Z/index.html) · 10 Pass / 6 Fail |
-| FR-08 | Chờ chạy | Chờ chạy | Chờ chạy |
+| FR-08 | [HTML](../evidence/html/fr-08/chromium/2026-12-08T15-21-17-631Z/index.html) · 10 Pass / 4 Fail | [HTML](../evidence/html/fr-08/firefox/2026-12-08T15-21-41-247Z/index.html) · 10 Pass / 4 Fail | [HTML](../evidence/html/fr-08/webkit/2026-12-08T15-22-46-133Z/index.html) · 10 Pass / 4 Fail |
 | FR-13 | Chờ chạy | Chờ chạy | Chờ chạy |
 
 ### FR-02 — Tổng hợp lượt cuối
@@ -81,6 +98,19 @@ Trong `A-FR02-DT-021`, test bắt yêu cầu hồ sơ mà Web tự gửi sau khi
 Sáu ID Fail giống nhau trên cả ba trình duyệt: DT-004/007/008, BVA-012/013 và DIAG-001. Các kết quả này xác nhận lại ba lỗi EShop từ HW02: thiếu kiểm tra email HTML5, tăng sai bộ đếm dẫn đến khóa sớm và thời hạn khóa khoảng 180 giây. DT-021 đạt trên cả ba trình duyệt sau khi sửa assertion và chạy lại tại commit `e8540fd`. [Chi tiết và ảnh lỗi](bug-report.md).
 
 Báo cáo HTML được Playwright CLI tạo từ ba lượt chạy do Codex gọi. Mỗi báo cáo hiển thị `Run by: 23120272` và thời điểm ISO. Các lượt chạy thử phục vụ rà soát được lưu riêng. Kết quả smoke và báo cáo của các bản script trước không được cộng vào bảng này.
+
+### FR-08 — Tổng hợp lượt cuối
+
+| Trình duyệt | Thời điểm ISO trong HTML | Pass | Fail | Skip |
+| --- | --- | ---: | ---: | ---: |
+| Chromium | `2026-12-08T15:21:17.631Z` | 10 | 4 | 0 |
+| Firefox | `2026-12-08T15:21:41.247Z` | 10 | 4 | 0 |
+| WebKit | `2026-12-08T15:22:46.133Z` | 10 | 4 | 0 |
+| **Tổng lượt thực thi** | **14 ca × 3 trình duyệt** | **30** | **12** | **0** |
+
+Cả ba trình duyệt ghi nhận cùng bốn ca Fail (`B-FR08-DT-005/021/022/024`). Ba lỗi tương ứng là ô tổng tiền vẫn có thể nhập, giỏ Web không rỗng sau khi đặt đơn và giỏ API người mua vẫn còn một dòng. Trong DT-024, đơn mới thuộc đúng người mua và dữ liệu của tài khoản đối chứng giữ nguyên. [Chi tiết và ảnh lỗi](bug-report.md).
+
+Lượt cuối dùng bộ script tại `41ce482`. Đã mở ba báo cáo Playwright để xác nhận dòng `Run by: 23120272` và thời điểm ISO. SHA-256 của database SUT gốc sau lượt chạy trùng với trước lượt chạy.
 
 ## 6. Task 2 — Demo video
 
