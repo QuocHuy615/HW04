@@ -3,6 +3,7 @@ const { DatabaseSync } = require('node:sqlite');
 const { test: base, expect } = require('@playwright/test');
 const data = require('../test-data/fr-08-checkout.json');
 
+const backend = 'http://localhost:3000';
 const checkoutPath = '/api/checkout';
 const isCheckout = (response) => response.request().method() === 'POST' && new URL(response.url()).pathname === checkoutPath;
 
@@ -93,6 +94,14 @@ async function prepareCheckout(page, items, account) {
 const confirmCheckout = (page) => page.getByRole('button', { name: 'Xác Nhận Thanh Toán', exact: true });
 const successHeading = (page) => page.getByRole('heading', { name: 'Thanh toán thành công!', exact: true });
 
+function nextAlert(page) {
+  return page.waitForEvent('dialog').then(async (dialog) => {
+    const message = dialog.message();
+    await dialog.accept();
+    return message;
+  });
+}
+
 async function submitCheckout(page) {
   const [response] = await Promise.all([page.waitForResponse(isCheckout), confirmCheckout(page).click()]);
   expect(response.status(), 'Checkout trả HTTP 200').toBe(200);
@@ -105,6 +114,8 @@ async function submitCheckout(page) {
 function userOrders(db, account) {
   return db.prepare('SELECT id, user_id, total_amount FROM orders WHERE user_id = ? ORDER BY id').all(account.id);
 }
+
+const numberOfOrders = (db) => db.prepare('SELECT COUNT(*) AS count FROM orders').get().count;
 
 function expectNewOrder(db, account, orderId, amount, before) {
   expect(userOrders(db, account), 'Đơn mới thuộc tài khoản và lưu đúng tổng').toEqual([
@@ -148,6 +159,53 @@ test.describe('FR-08 — Tổng kết giỏ và thanh toán hợp lệ', () => {
         const orderId = await submitCheckout(page);
         expectNewOrder(db, account, orderId, totalOf(items), before);
       }
+    });
+  }
+});
+
+test.describe('FR-08 — Điều kiện đăng nhập và xử lý thất bại', () => {
+  for (const scenario of data.rejectionCases) {
+    test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+      test.info().annotations.push({ type: 'HW02', description: scenario.id });
+      const items = itemsFor(db, scenario);
+      const before = numberOfOrders(db);
+
+      if (scenario.check === 'guest') {
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        await addProductsThroughWeb(page, items);
+        const [message] = await Promise.all([
+          nextAlert(page),
+          page.getByRole('button', { name: 'Tiến hành thanh toán', exact: true }).click(),
+        ]);
+        expect(message).toBe(scenario.expectedMessage);
+        await expect(page).toHaveURL('/login');
+      } else {
+        test.info().annotations.push({ type: 'Controlled failure', description: 'Playwright route returns HTTP 500 before checkout reaches the backend.' });
+        const account = createAccount(db, scenario);
+        await prepareCheckout(page, items, account);
+        await page.route(`${backend}${checkoutPath}`, async (route) => {
+          if (route.request().method() !== 'POST') {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: scenario.simulatedStatus,
+            headers: { 'access-control-allow-origin': new URL(page.url()).origin },
+            json: { error: scenario.simulatedError },
+          });
+        });
+        const [message, response] = await Promise.all([
+          nextAlert(page), page.waitForResponse(isCheckout), confirmCheckout(page).click(),
+        ]);
+        expect(response.status()).toBe(scenario.simulatedStatus);
+        expect(message).toContain(scenario.simulatedError);
+        await expect(page).toHaveURL('/checkout');
+      }
+
+      await expect(successHeading(page)).toBeHidden();
+      expect(numberOfOrders(db), 'Không phát sinh đơn').toBe(before);
+      await openCart(page);
+      await expectCartRows(page, items);
     });
   }
 });

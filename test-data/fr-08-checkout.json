@@ -17,5 +17,16 @@
     { "id": "B-FR08-DT-005", "title": "Tổng thanh toán ở chế độ chỉ đọc", "cart": "standard", "check": "readOnly" },
     { "id": "B-FR08-BVA-005", "title": "Thanh toán với tổng mặc định của giỏ một mặt hàng", "cart": "single", "check": "purchase" },
     { "id": "B-FR08-BVA-011", "title": "Thanh toán với tổng mặc định của giỏ nhiều mặt hàng", "cart": "multiple", "check": "purchase" }
+  ],
+  "rejectionCases": [
+    {
+      "id": "B-FR08-DT-006", "title": "Khách được yêu cầu đăng nhập trước khi thanh toán",
+      "cart": "standard", "check": "guest", "expectedMessage": "Bạn cần đăng nhập để thanh toán!"
+    },
+    {
+      "id": "B-FR08-DT-023", "title": "Giữ giỏ và không tạo đơn khi checkout lỗi trước ghi đơn",
+      "cart": "standard", "check": "serverError", "simulatedStatus": 500,
+      "simulatedError": "Mô phỏng lỗi trước khi ghi đơn"
+    }
   ]
 }
