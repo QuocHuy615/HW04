@@ -4,6 +4,7 @@
     "password": "Test1234!",
     "emailForValidation": "form-input@example.invalid"
   },
+  "messages": { "rejected": "Đăng nhập thất bại. Vui lòng kiểm tra lại." },
   "formCases": [
     {
       "id": "A-FR02-DT-002",
@@ -41,6 +42,56 @@
       "id": "A-FR02-DT-021",
       "title": "Dùng JWT đã lưu để đọc hồ sơ sau tải lại",
       "check": "persistedSession"
+    }
+  ],
+  "accountCases": [
+    {
+      "id": "A-FR02-DT-004",
+      "title": "Sai mật khẩu một lần tăng bộ đếm đúng 1",
+      "attempts": [{ "password": "Wrong123!", "outcome": "rejected" }],
+      "expectedState": { "attempts": 1, "lockedUntil": null }
+    },
+    {
+      "id": "A-FR02-DT-005",
+      "title": "Email chưa đăng ký bị từ chối",
+      "attempts": [{ "email": "missing-fr02@example.invalid", "outcome": "rejected" }],
+      "expectedState": "unchanged"
+    },
+    {
+      "id": "A-FR02-DT-006",
+      "title": "Email chưa đăng ký và mật khẩu sai nhận cùng thông báo",
+      "attempts": [
+        { "email": "missing-fr02@example.invalid", "outcome": "rejected" },
+        { "password": "Wrong123!", "outcome": "rejected" }
+      ],
+      "sameError": true
+    },
+    {
+      "id": "A-FR02-DT-017",
+      "title": "Tài khoản đang khóa bị từ chối dù mật khẩu đúng",
+      "account": { "attempts": 3, "lockOffsetSeconds": 15 },
+      "attempts": [{ "outcome": "rejected" }]
+    },
+    {
+      "id": "A-FR02-DT-018",
+      "title": "Đăng nhập thành công khi khóa đã hết",
+      "account": { "attempts": 3, "lockOffsetSeconds": -1 },
+      "attempts": [{ "outcome": "signedIn" }],
+      "expectedState": { "attempts": 0, "lockedUntil": null }
+    },
+    {
+      "id": "A-FR02-DT-019",
+      "title": "Khóa tài khoản chính không ảnh hưởng tài khoản khác",
+      "account": { "attempts": 3, "lockOffsetSeconds": 15 },
+      "secondAccount": { "name": "HW04 FR02 Second User" },
+      "attempts": [{ "secondAccount": true, "outcome": "signedIn" }],
+      "expectedState": "unchanged"
+    },
+    {
+      "id": "A-FR02-DT-023",
+      "title": "Đăng nhập bằng mật khẩu ngắn đã lưu",
+      "account": { "password": "Ab1!" },
+      "attempts": [{ "outcome": "signedIn" }]
     }
   ]
 }

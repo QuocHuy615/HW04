@@ -19,9 +19,12 @@ const test = base.extend({
 });
 
 function addAccount(db, account) {
-  db.prepare('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)')
-    .run(account.name, account.email, account.password, 'user');
-  return account;
+  const lockedUntil = account.lockOffsetSeconds == null
+    ? null
+    : new Date(Date.now() + account.lockOffsetSeconds * 1000).toISOString();
+  db.prepare('INSERT INTO users (name, email, password, role, login_attempts, locked_until) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(account.name, account.email, account.password, 'user', account.attempts ?? 0, lockedUntil);
+  return { ...account, lockedUntil };
 }
 
 function accountFor(db, scenario) {
@@ -30,6 +33,11 @@ function accountFor(db, scenario) {
     ...scenario.account,
     email: `${scenario.id.toLowerCase()}@example.invalid`,
   });
+}
+
+function loginState(db, account) {
+  return { ...db.prepare('SELECT login_attempts AS attempts, locked_until AS lockedUntil FROM users WHERE email = ?')
+    .get(account.email) };
 }
 
 async function openForm(page) {
@@ -63,6 +71,17 @@ async function expectSession(page, response, account) {
   await expect(page.getByRole('navigation').getByText(`Chào, ${account.name}`, { exact: true })).toBeVisible();
   expect(await page.evaluate((token) => localStorage.getItem('token') === token, result.token), 'JWT được lưu').toBe(true);
   return result.token;
+}
+
+async function expectRejected(page, response) {
+  expect(response.status(), 'HTTP từ chối đăng nhập').toBeGreaterThanOrEqual(400);
+  expect(response.status(), 'Phản hồi không có lỗi server').toBeLessThan(500);
+  const body = await response.json();
+  expect(Boolean(body.token), 'Không cấp JWT').toBe(false);
+  await expect(page).toHaveURL('/login');
+  await expect(page.getByRole('main').getByText(data.messages.rejected, { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('token') === null), 'Không lưu JWT').toBe(true);
+  return body.error;
 }
 
 test.describe('FR-02 — Biểu mẫu và phiên đăng nhập', () => {
@@ -108,6 +127,42 @@ test.describe('FR-02 — Biểu mẫu và phiên đăng nhập', () => {
         const headers = await profileResponse.request().allHeaders();
         expect(headers.authorization === `Bearer ${token}`, 'Yêu cầu hồ sơ gửi đúng Bearer JWT').toBe(true);
         await expect(page.getByRole('navigation').getByText(`Chào, ${account.name}`, { exact: true })).toBeVisible();
+      }
+    });
+  }
+});
+
+test.describe('FR-02 — Dữ liệu đăng nhập và trạng thái tài khoản', () => {
+  for (const scenario of data.accountCases) {
+    test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+      test.info().annotations.push({ type: 'HW02', description: scenario.id });
+      const login = await openForm(page);
+      const account = accountFor(db, scenario);
+      const initial = loginState(db, account);
+      const errors = [];
+
+      for (const attempt of scenario.attempts) {
+        const current = attempt.secondAccount ? accountFor(db, {
+          id: `${scenario.id}-secondary`, account: scenario.secondAccount,
+        }) : account;
+        const response = await submitLogin(page, login, attempt.email ?? current.email, attempt.password ?? current.password);
+        if (attempt.outcome === 'signedIn') {
+          await expectSession(page, response, current);
+        } else {
+          errors.push(await expectRejected(page, response));
+        }
+      }
+
+      if (scenario.sameError) {
+        expect(errors[0], 'Phản hồi lỗi là chuỗi có nội dung').toEqual(expect.any(String));
+        expect(errors[0].trim().length).toBeGreaterThan(0);
+        expect(errors[1], 'Cùng một lỗi cho email không tồn tại và mật khẩu sai').toBe(errors[0]);
+      }
+      if (scenario.expectedState === 'unchanged') {
+        expect(loginState(db, account)).toEqual(initial);
+      } else if (scenario.expectedState) {
+        await expect.poll(() => loginState(db, account), { timeout: 2_000, message: 'Trạng thái tài khoản sau thao tác' })
+          .toEqual(scenario.expectedState);
       }
     });
   }
