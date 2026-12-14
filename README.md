@@ -44,7 +44,7 @@ Bảng đếm theo ID ca. Kết quả theo ID giống nhau trên Chromium, Firef
 
 - **Repo GitHub công khai** [QuocHuy615/HW04](https://github.com/QuocHuy615/HW04)
 - **GitHub Issues** [7 lỗi đã xác minh](https://github.com/QuocHuy615/HW04/issues)
-- **YouTube demo (Unlisted)** [Điền URL sau khi quay]
+- **YouTube demo** [FR-13 — Dashboard](https://youtu.be/Qfi4px0vbLg)
 
 ## Bảng tự đánh giá
 

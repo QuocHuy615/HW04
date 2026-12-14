@@ -143,9 +143,9 @@ Lượt cuối dùng script tại `adcbb57`. Playwright tạo HTML trực tiếp
 
 ## 6. Task 2 — Demo video
 
-- **Chức năng trình diễn** [Điền FR và script.]
+- **Chức năng trình diễn** FR-13 — Dashboard trên Web Admin. [Script Playwright](../tests/fr-13-dashboard.spec.js).
 - **Sửa đổi script được thuyết minh** [Ghi một sửa đổi thực tế từ mục 4.]
-- **YouTube Unlisted** [Điền URL video dài ít nhất 5 phút.]
+- **YouTube demo** [FR-13 — Dashboard](https://youtu.be/Qfi4px0vbLg)
 - **Nội dung quay** Tự thuyết minh tiếng Việt, chạy script end to end trên ba trình duyệt, mở báo cáo HTML và xác minh tác giả bằng face-cam hoặc `whoami` và `hostname`.
 
 ## 7. Agent Skill
