@@ -17,6 +17,12 @@
     "confirmed": [{ "owner": "buyerOne", "status": "confirmed", "amount": 300000 }],
     "shipping": [{ "owner": "buyerOne", "status": "shipping", "amount": 350000 }],
     "canceled": [{ "owner": "buyerOne", "status": "canceled", "amount": 400000 }],
+    "empty": [],
+    "threePending": [
+      { "owner": "buyerOne", "status": "pending", "amount": 100000 },
+      { "owner": "buyerOne", "status": "pending", "amount": 200000 },
+      { "owner": "buyerOne", "status": "pending", "amount": 300000 }
+    ],
     "deliveredTwoOwners": [
       { "owner": "buyerOne", "status": "delivered", "amount": 200000 },
       { "owner": "buyerTwo", "status": "delivered", "amount": 350000 }
@@ -29,5 +35,14 @@
     { "id": "C-FR13-DT-004", "title": "Đơn đang giao có trong số đơn và không tính doanh thu", "orderSet": "shipping" },
     { "id": "C-FR13-DT-005", "title": "Đơn đã hủy có trong số đơn và không tính doanh thu", "orderSet": "canceled" },
     { "id": "C-FR13-DT-006", "title": "Tổng doanh thu gộp đúng hai người mua", "orderSet": "deliveredTwoOwners" }
+  ],
+  "boundaryCases": [
+    { "id": "C-FR13-BVA-001", "title": "Không có đơn thì hai chỉ số đều bằng 0", "orderSet": "empty" },
+    { "id": "C-FR13-BVA-004", "title": "Ba đơn nhưng không có đơn đã giao", "orderSet": "threePending", "deliveredCount": 0 },
+    { "id": "C-FR13-BVA-005", "title": "Một trong ba đơn đã giao", "orderSet": "threePending", "deliveredCount": 1 },
+    { "id": "C-FR13-BVA-006", "title": "Hai trong ba đơn đã giao", "orderSet": "threePending", "deliveredCount": 2 },
+    { "id": "C-FR13-BVA-007", "title": "Doanh thu giữ đúng giá trị dưới mốc định dạng hàng nghìn", "orders": [{ "owner": "buyerOne", "status": "delivered", "amount": 999 }] },
+    { "id": "C-FR13-BVA-008", "title": "Doanh thu giữ đúng giá trị tại mốc định dạng hàng nghìn", "orders": [{ "owner": "buyerOne", "status": "delivered", "amount": 1000 }] },
+    { "id": "C-FR13-BVA-009", "title": "Doanh thu giữ đúng giá trị trên mốc định dạng hàng nghìn", "orders": [{ "owner": "buyerOne", "status": "delivered", "amount": 1001 }] }
   ]
 }

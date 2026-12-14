@@ -37,10 +37,12 @@ async function withScenario(db, scenario, run) {
 
   expect(db.prepare('SELECT COUNT(*) AS total FROM orders').get().total, 'Sandbox bắt đầu không có đơn').toBe(0);
   try {
-    for (const row of data.orderSets[scenario.orderSet]) {
+    const input = scenario.orders ?? data.orderSets[scenario.orderSet];
+    for (const [index, row] of input.entries()) {
       const owner = accountFor(row.owner);
-      const inserted = insertOrder.run(owner.id, row.amount, row.status);
-      orders.push({ id: inserted.lastInsertRowid, user_id: owner.id, total_amount: row.amount, status: row.status, key: row.key });
+      const status = index < (scenario.deliveredCount ?? 0) ? 'delivered' : row.status;
+      const inserted = insertOrder.run(owner.id, row.amount, status);
+      orders.push({ id: inserted.lastInsertRowid, user_id: owner.id, total_amount: row.amount, status, key: row.key });
     }
     await run(orders, accountFor);
   } finally {
@@ -85,14 +87,19 @@ async function checkDashboard(page, response, orders, phase = 'Dashboard') {
   return actual;
 }
 
-test.describe('FR-13 — Doanh thu và số đơn theo trạng thái', () => {
-  for (const scenario of data.domainCases) {
-    test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
-      test.info().annotations.push({ type: 'HW02', description: scenario.id });
-      await withScenario(db, scenario, async (orders, accountFor) => {
-        const response = await openDashboard(page, accountFor('admin'));
-        await checkDashboard(page, response, orders);
+function dashboardCases(title, scenarios) {
+  test.describe(title, () => {
+    for (const scenario of scenarios) {
+      test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+        test.info().annotations.push({ type: 'HW02', description: scenario.id });
+        await withScenario(db, scenario, async (orders, accountFor) => {
+          const response = await openDashboard(page, accountFor('admin'));
+          await checkDashboard(page, response, orders);
+        });
       });
-    });
-  }
-});
+    }
+  });
+}
+
+dashboardCases('FR-13 — Doanh thu và số đơn theo trạng thái', data.domainCases);
+dashboardCases('FR-13 — Giá trị biên của Dashboard', data.boundaryCases);
