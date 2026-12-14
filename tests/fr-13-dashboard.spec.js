@@ -103,3 +103,48 @@ function dashboardCases(title, scenarios) {
 
 dashboardCases('FR-13 — Doanh thu và số đơn theo trạng thái', data.domainCases);
 dashboardCases('FR-13 — Giá trị biên của Dashboard', data.boundaryCases);
+
+async function completeOrder(page, order, change) {
+  await page.getByText('Đơn hàng', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Quản lý Đơn hàng', exact: true })).toBeVisible();
+  const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: `#${order.id}`, exact: true }) });
+  const [response] = await Promise.all([
+    page.waitForResponse((res) => res.request().method() === 'PUT' && new URL(res.url()).pathname === `/api/admin/orders/${order.id}/status`),
+    row.getByRole('button', { name: change.button, exact: true }).click(),
+  ]);
+  expect(response.status(), 'Admin hoàn thành đơn theo luồng hợp lệ').toBe(200);
+  // Let the Orders tab finish its own refresh before listening for the Dashboard reload.
+  await expect(row.getByRole('cell', { name: change.statusLabel, exact: true })).toBeVisible();
+}
+
+test.describe('FR-13 — Cập nhật doanh thu sau thay đổi đơn', () => {
+  for (const scenario of data.changeCases) {
+    test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+      test.info().annotations.push({ type: 'HW02', description: scenario.id });
+      await withScenario(db, scenario, async (orders, accountFor) => {
+        const initial = await openDashboard(page, accountFor('admin'));
+        const before = await checkDashboard(page, initial, orders, 'Trước thay đổi');
+        const change = scenario.change;
+        const order = orders.find((item) => item.key === change.key);
+        expect(order, 'Đơn cần thay đổi có trong bộ fixture').toBeDefined();
+
+        if (change.button) {
+          await completeOrder(page, order, change);
+          order.status = change.status;
+        } else {
+          db.prepare('UPDATE orders SET total_amount = ? WHERE id = ?').run(change.amount, order.id);
+          order.total_amount = change.amount;
+        }
+        const saved = db.prepare('SELECT total_amount, status FROM orders WHERE id = ?').get(order.id);
+        expect(saved).toMatchObject({ total_amount: order.total_amount, status: order.status });
+
+        const [response] = await Promise.all([
+          page.waitForResponse(isOrderList),
+          page.reload({ waitUntil: 'domcontentloaded' }),
+        ]);
+        const after = await checkDashboard(page, response, orders, 'Sau thay đổi');
+        expect.soft(after - before, 'Chênh lệch doanh thu do thay đổi đơn').toBe(change.delta);
+      });
+    });
+  }
+});
