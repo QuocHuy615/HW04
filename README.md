@@ -43,6 +43,7 @@ SUT cục bộ ở `D:\Testing\eshop-sut`. Backend dùng cổng `3000`. Đặc t
 Bảng đếm theo ID ca. Kết quả theo ID giống nhau trên Chromium, Firefox và WebKit. Tính theo ca × trình duyệt, có 144 lượt thực thi, gồm 84 Passed và 60 Failed. [Ma trận và báo cáo HTML](reports/main-report.md#5-kết-quả-chạy-đa-trình-duyệt).
 
 - **Repo GitHub công khai** [QuocHuy615/HW04](https://github.com/QuocHuy615/HW04)
+- **GitHub Issues** [7 lỗi đã xác minh](https://github.com/QuocHuy615/HW04/issues)
 - **YouTube demo (Unlisted)** [Điền URL sau khi quay]
 
 ## Bảng tự đánh giá
@@ -61,7 +62,7 @@ Bảng đếm theo ID ca. Kết quả theo ID giống nhau trên Chromium, Firef
 - [x] Mỗi FR có ít nhất 12 ca tự động hóa, dùng dữ liệu JSON/CSV riêng và thể hiện ít nhất 3 mẫu assertion.
 - [x] Đủ 9 báo cáo HTML cho 3 FR × 3 trình duyệt. Mỗi báo cáo hiển thị `Run by: 23120272` và dấu thời gian ISO của lượt chạy.
 - [ ] Xuất `reports/main-report.pdf`, `reports/ai-audit.pdf` và `reports/ai-critique.pdf`, nộp cùng các bản Markdown tương ứng. AI Critique viết thành một đoạn 200–300 từ.
-- [ ] Repo GitHub công khai có script, dữ liệu, báo cáo HTML và ít nhất 8 commit có sửa tệp script kiểm thử. Đính kèm commit log dạng văn bản.
-- [ ] Mỗi lỗi đã xác minh (nếu có) được ghi vào báo cáo Markdown và GitHub Issue kèm ảnh.
+- [x] Repo GitHub công khai có script, dữ liệu, báo cáo HTML và ít nhất 8 commit có sửa tệp script kiểm thử. Đính kèm commit log dạng văn bản.
+- [x] Bảy lỗi đã xác minh được ghi vào báo cáo Markdown và GitHub Issues kèm ảnh.
 - [ ] Video YouTube Unlisted dài ít nhất 5 phút, tự thuyết minh tiếng Việt, có chạy đa trình duyệt, xem HTML, giải thích ít nhất một sửa đổi script và xác minh tác giả bằng face-cam hoặc `whoami` và `hostname`.
 - [ ] Đóng gói `23120272_HW04_AI_Automation_<điểm-3-chữ-số>.zip` và nộp Moodle theo hạn trên đường dẫn nộp bài.

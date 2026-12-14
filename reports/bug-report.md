@@ -4,13 +4,13 @@ Ghi kết quả xác minh từ lượt chạy HW04. Mỗi lỗi đã xác minh c
 
 | Bug ID | FR / Case ID | Tóm tắt | Trình duyệt | Bằng chứng | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| HW04-FR02-01 | `A-FR02-DT-007`, `A-FR02-DT-008` | Ô email dùng `type=text` và gửi email sai định dạng | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-02-invalid-email.png) · [HTML](main-report.md#5-kết-quả-chạy-đa-trình-duyệt) | Chờ tạo issue |
-| HW04-FR02-02 | `A-FR02-DT-004`, `A-FR02-BVA-012`, `A-FR02-BVA-013` | Bộ đếm tăng thêm 2 và khóa sau lần sai thứ hai | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-02-early-lockout.png) · [HTML](main-report.md#5-kết-quả-chạy-đa-trình-duyệt) | Chờ tạo issue |
-| HW04-FR02-03 | `A-FR02-DIAG-001` | Tài khoản khóa khoảng 180 giây | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-02-lockout-duration.png) · [HTML](main-report.md#5-kết-quả-chạy-đa-trình-duyệt) | Chờ tạo issue |
-| HW04-FR08-01 | `B-FR08-DT-005` | Ô tổng tiền vẫn có thể chỉnh trực tiếp | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-editable-total.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | Chờ tạo issue |
-| HW04-FR08-02 | `B-FR08-DT-021` | Giỏ Web còn hàng sau thanh toán | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-web-cart-retained.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | Chờ tạo issue |
-| HW04-FR08-03 | `B-FR08-DT-022`, `B-FR08-DT-024` | Giỏ API của người mua còn hàng sau thanh toán | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-api-cart-retained.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | Chờ tạo issue |
-| HW04-FR13-01 | `C-FR13-DT-001/006/009/010/011`, `C-FR13-BVA-005/006/007/008/009` | Dashboard nhân đôi doanh thu từ các đơn đã giao | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-13-doubled-revenue.png) · [HTML](main-report.md#fr-13--tổng-hợp-lượt-cuối) | Chờ tạo issue |
+| HW04-FR02-01 | `A-FR02-DT-007`, `A-FR02-DT-008` | Ô email dùng `type=text` và gửi email sai định dạng | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-02-invalid-email.png) · [HTML](main-report.md#5-kết-quả-chạy-đa-trình-duyệt) | [#1](https://github.com/QuocHuy615/HW04/issues/1) |
+| HW04-FR02-02 | `A-FR02-DT-004`, `A-FR02-BVA-012`, `A-FR02-BVA-013` | Bộ đếm tăng thêm 2 và khóa sau lần sai thứ hai | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-02-early-lockout.png) · [HTML](main-report.md#5-kết-quả-chạy-đa-trình-duyệt) | [#2](https://github.com/QuocHuy615/HW04/issues/2) |
+| HW04-FR02-03 | `A-FR02-DIAG-001` | Tài khoản khóa khoảng 180 giây | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-02-lockout-duration.png) · [HTML](main-report.md#5-kết-quả-chạy-đa-trình-duyệt) | [#3](https://github.com/QuocHuy615/HW04/issues/3) |
+| HW04-FR08-01 | `B-FR08-DT-005` | Ô tổng tiền vẫn có thể chỉnh trực tiếp | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-editable-total.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | [#4](https://github.com/QuocHuy615/HW04/issues/4) |
+| HW04-FR08-02 | `B-FR08-DT-021` | Giỏ Web còn hàng sau thanh toán | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-web-cart-retained.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | [#5](https://github.com/QuocHuy615/HW04/issues/5) |
+| HW04-FR08-03 | `B-FR08-DT-022`, `B-FR08-DT-024` | Giỏ API của người mua còn hàng sau thanh toán | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-api-cart-retained.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | [#6](https://github.com/QuocHuy615/HW04/issues/6) |
+| HW04-FR13-01 | `C-FR13-DT-001/006/009/010/011`, `C-FR13-BVA-005/006/007/008/009` | Dashboard nhân đôi doanh thu từ các đơn đã giao | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-13-doubled-revenue.png) · [HTML](main-report.md#fr-13--tổng-hợp-lượt-cuối) | [#7](https://github.com/QuocHuy615/HW04/issues/7) |
 
 ### HW04-FR02-01 — Trình duyệt không kiểm tra định dạng email
 
