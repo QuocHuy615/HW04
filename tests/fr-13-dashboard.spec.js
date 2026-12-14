@@ -148,3 +148,37 @@ test.describe('FR-13 — Cập nhật doanh thu sau thay đổi đơn', () => {
     });
   }
 });
+
+test.describe('FR-13 — Điều kiện truy cập qua form Web Admin', () => {
+  for (const scenario of data.accessCases) {
+    test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
+      test.info().annotations.push({ type: 'HW02', description: scenario.id });
+      await withScenario(db, scenario, async (_, accountFor) => {
+        if (scenario.account) {
+          const account = accountFor(scenario.account);
+          await fillLogin(page, account);
+          const notice = page.waitForEvent('dialog').then(async (dialog) => {
+            const message = dialog.message();
+            await dialog.accept();
+            return message;
+          });
+          const [response, message] = await Promise.all([
+            page.waitForResponse((res) => res.request().method() === 'POST' && new URL(res.url()).pathname === '/api/login'),
+            notice,
+            loginButton(page).click(),
+          ]);
+          expect(response.status(), 'Tài khoản thử đã được xác thực').toBe(200);
+          expect((await response.json()).user.role).toBe(account.role);
+          expect(message, 'Web Admin thông báo từ chối vai trò người mua').toBe(scenario.notice);
+        } else {
+          await page.goto('/', { waitUntil: 'domcontentloaded' });
+        }
+
+        await expect(page.getByRole('heading', { name: 'Admin Login', exact: true })).toBeVisible();
+        await expect(dashboard(page)).toBeHidden();
+        await expect(metricValue(page, countLabel)).toBeHidden();
+        expect(await page.evaluate(() => localStorage.getItem('adminToken') === null), 'Trình duyệt chưa có phiên Admin').toBe(true);
+      });
+    });
+  }
+});

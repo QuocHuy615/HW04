@@ -49,5 +49,9 @@
     { "id": "C-FR13-DT-009", "title": "Đổi tiền đơn chờ xác nhận không làm đổi doanh thu", "orderSet": "mixed", "change": { "key": "pending", "amount": 900000, "delta": 0 } },
     { "id": "C-FR13-DT-010", "title": "Đổi tiền đơn đã giao chỉ làm tăng đúng phần chênh lệch", "orderSet": "mixed", "change": { "key": "delivered-first", "amount": 250000, "delta": 50000 } },
     { "id": "C-FR13-DT-011", "title": "Hoàn thành đơn đang giao cập nhật doanh thu", "orderSet": "mixed", "change": { "key": "shipping", "status": "delivered", "button": "Hoàn thành", "statusLabel": "Đã giao", "delta": 600000 } }
+  ],
+  "accessCases": [
+    { "id": "C-FR13-DT-018", "title": "Khách thấy màn hình đăng nhập thay vì Dashboard", "orderSet": "mixed" },
+    { "id": "C-FR13-DT-020", "title": "Tài khoản người mua không được cấp phiên Web Admin", "orderSet": "mixed", "account": "buyerOne", "notice": "Bạn không phải là admin!" }
   ]
 }
