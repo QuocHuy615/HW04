@@ -122,6 +122,8 @@ test.describe('FR-13 — Cập nhật doanh thu sau thay đổi đơn', () => {
     test(`${scenario.id} — ${scenario.title}`, async ({ page, db }) => {
       test.info().annotations.push({ type: 'HW02', description: scenario.id });
       await withScenario(db, scenario, async (orders, accountFor) => {
+        // Keep both order-list reads uncached so each can be checked against its fixture.
+        await page.route('http://localhost:3000/api/admin/orders', (route) => route.continue());
         const initial = await openDashboard(page, accountFor('admin'));
         const before = await checkDashboard(page, initial, orders, 'Trước thay đổi');
         const change = scenario.change;
