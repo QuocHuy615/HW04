@@ -157,4 +157,4 @@ Lượt cuối dùng script tại `adcbb57`. Playwright tạo HTML trực tiếp
 - **Phụ lục A** [AI Audit Report](ai-audit.md)
 - **Phụ lục B** [AI Critique](ai-critique.md)
 - [Bug Report](bug-report.md) và [Git commit log](git-commit-log.txt)
-- **Repo GitHub công khai** [Điền URL sau khi công bố.]
+- **Repo GitHub công khai** [QuocHuy615/HW04](https://github.com/QuocHuy615/HW04)

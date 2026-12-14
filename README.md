@@ -2,7 +2,7 @@
 
 **Sinh viên** Lê Quốc Huy (23120272) · **Lớp** 23-31
 
-Khung bài làm dựa trên [đề HW04](specs/2026.HW04.Automation%20Testing_En.pdf). FR-02, FR-08 và FR-13 đã được chạy trên ba trình duyệt với Playwright và Playwright HTML Reporter. [Cách tái chạy](tests/README.md).
+Bài làm HW04 kiểm thử FR-02, FR-08 và FR-13 trên ba trình duyệt với Playwright và Playwright HTML Reporter. [Cách tái chạy](tests/README.md).
 
 ## Phạm vi kiểm thử
 
@@ -20,7 +20,7 @@ SUT cục bộ ở `D:\Testing\eshop-sut`. Backend dùng cổng `3000`. Đặc t
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| [specs/](specs/) | Đề HW04 |
+| `specs/` | Đề HW04 và mẫu AI Audit trong thư mục làm bài cục bộ |
 | [tests/](tests/) | Vị trí script Playwright theo FR và quy ước ánh xạ ca HW02 |
 | [test-data/](test-data/) | Ba tệp dữ liệu JSON riêng theo FR |
 | [reports/main-report.md](reports/main-report.md) | Báo cáo chính, quá trình làm bài, kết quả chạy và rà soát script AI |
@@ -42,7 +42,7 @@ SUT cục bộ ở `D:\Testing\eshop-sut`. Backend dùng cổng `3000`. Đặc t
 
 Bảng đếm theo ID ca. Kết quả theo ID giống nhau trên Chromium, Firefox và WebKit. Tính theo ca × trình duyệt, có 144 lượt thực thi, gồm 84 Passed và 60 Failed. [Ma trận và báo cáo HTML](reports/main-report.md#5-kết-quả-chạy-đa-trình-duyệt).
 
-- **Repo GitHub công khai** [Điền URL khi có repo]
+- **Repo GitHub công khai** [QuocHuy615/HW04](https://github.com/QuocHuy615/HW04)
 - **YouTube demo (Unlisted)** [Điền URL sau khi quay]
 
 ## Bảng tự đánh giá
