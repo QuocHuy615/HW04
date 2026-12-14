@@ -2,7 +2,7 @@
 
 **Sinh viên** Lê Quốc Huy (23120272) · **Lớp** 23-31
 
-Khung bài làm dựa trên [đề HW04](specs/2026.HW04.Automation%20Testing_En.pdf). FR-02 và FR-08 đã được chạy trên ba trình duyệt với Playwright và Playwright HTML Reporter. [Cách tái chạy](tests/README.md).
+Khung bài làm dựa trên [đề HW04](specs/2026.HW04.Automation%20Testing_En.pdf). FR-02, FR-08 và FR-13 đã được chạy trên ba trình duyệt với Playwright và Playwright HTML Reporter. [Cách tái chạy](tests/README.md).
 
 ## Phạm vi kiểm thử
 
@@ -37,10 +37,10 @@ SUT cục bộ ở `D:\Testing\eshop-sut`. Backend dùng cổng `3000`. Đặc t
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | FR-02 | 16 | 16 | 10 | 6 | 3 | 3 |
 | FR-08 | 14 | 14 | 10 | 4 | 3 | 3 |
-| FR-13 | — | — | — | — | — | — |
-| **Tổng hiện tại (2/3 chức năng)** | **30** | **30** | **20** | **10** | **6** | **6** |
+| FR-13 | 18 | 18 | 8 | 10 | 3 | 1 |
+| **Tổng (3 chức năng)** | **48** | **48** | **28** | **20** | **9** | **7** |
 
-Bảng đếm theo ID ca. Với từng chức năng đã chạy, kết quả theo ID giống nhau trên Chromium, Firefox và WebKit. Tính theo ca × trình duyệt, có 90 lượt thực thi, gồm 60 Passed và 30 Failed. [Ma trận và báo cáo HTML](reports/main-report.md#5-kết-quả-chạy-đa-trình-duyệt).
+Bảng đếm theo ID ca. Kết quả theo ID giống nhau trên Chromium, Firefox và WebKit. Tính theo ca × trình duyệt, có 144 lượt thực thi, gồm 84 Passed và 60 Failed. [Ma trận và báo cáo HTML](reports/main-report.md#5-kết-quả-chạy-đa-trình-duyệt).
 
 - **Repo GitHub công khai** [Điền URL khi có repo]
 - **YouTube demo (Unlisted)** [Điền URL sau khi quay]
@@ -58,8 +58,8 @@ Bảng đếm theo ID ca. Với từng chức năng đã chạy, kết quả the
 
 ## Kiểm tra trước khi nộp
 
-- [ ] Mỗi FR có ít nhất 12 ca tự động hóa, dùng dữ liệu JSON/CSV riêng và thể hiện ít nhất 3 mẫu assertion.
-- [ ] Đủ 9 báo cáo HTML cho 3 FR × 3 trình duyệt. Mỗi báo cáo hiển thị `Run by: 23120272` và dấu thời gian ISO của lượt chạy.
+- [x] Mỗi FR có ít nhất 12 ca tự động hóa, dùng dữ liệu JSON/CSV riêng và thể hiện ít nhất 3 mẫu assertion.
+- [x] Đủ 9 báo cáo HTML cho 3 FR × 3 trình duyệt. Mỗi báo cáo hiển thị `Run by: 23120272` và dấu thời gian ISO của lượt chạy.
 - [ ] Xuất `reports/main-report.pdf`, `reports/ai-audit.pdf` và `reports/ai-critique.pdf`, nộp cùng các bản Markdown tương ứng. AI Critique viết thành một đoạn 200–300 từ.
 - [ ] Repo GitHub công khai có script, dữ liệu, báo cáo HTML và ít nhất 8 commit có sửa tệp script kiểm thử. Đính kèm commit log dạng văn bản.
 - [ ] Mỗi lỗi đã xác minh (nếu có) được ghi vào báo cáo Markdown và GitHub Issue kèm ảnh.

@@ -10,6 +10,7 @@ Ghi kết quả xác minh từ lượt chạy HW04. Mỗi lỗi đã xác minh c
 | HW04-FR08-01 | `B-FR08-DT-005` | Ô tổng tiền vẫn có thể chỉnh trực tiếp | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-editable-total.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | Chờ tạo issue |
 | HW04-FR08-02 | `B-FR08-DT-021` | Giỏ Web còn hàng sau thanh toán | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-web-cart-retained.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | Chờ tạo issue |
 | HW04-FR08-03 | `B-FR08-DT-022`, `B-FR08-DT-024` | Giỏ API của người mua còn hàng sau thanh toán | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-08-api-cart-retained.png) · [HTML](main-report.md#fr-08--tổng-hợp-lượt-cuối) | Chờ tạo issue |
+| HW04-FR13-01 | `C-FR13-DT-001/006/009/010/011`, `C-FR13-BVA-005/006/007/008/009` | Dashboard nhân đôi doanh thu từ các đơn đã giao | Chromium, Firefox, WebKit | [Ảnh](../evidence/bugs/fr-13-doubled-revenue.png) · [HTML](main-report.md#fr-13--tổng-hợp-lượt-cuối) | Chờ tạo issue |
 
 ### HW04-FR02-01 — Trình duyệt không kiểm tra định dạng email
 
@@ -46,6 +47,12 @@ Ghi kết quả xác minh từ lượt chạy HW04. Mỗi lỗi đã xác minh c
 - **Điều kiện và thao tác** Chuẩn bị giỏ API và Web tương ứng cho tài khoản thử. Đặt một đơn hợp lệ qua Web rồi đọc lại giỏ API của chính người mua. DT-024 đối chiếu thêm tài khoản thử thứ hai.
 - **Kỳ vọng** Giỏ API người mua rỗng, đơn mới thuộc người mua, giỏ và đơn tài khoản đối chứng giữ nguyên.
 - **Quan sát** Đơn đúng chủ và tài khoản đối chứng giữ nguyên. API vẫn trả một dòng hàng trong giỏ người mua ở cả hai ca. Tương ứng BUG-010 ở HW02.
+
+### HW04-FR13-01 — Dashboard nhân đôi doanh thu từ các đơn đã giao
+
+- **Điều kiện và thao tác** Mở Dashboard bằng tài khoản Admin trong sandbox có sáu đơn. Hai đơn đã giao thuộc hai người mua và có tổng tiền lần lượt 200.000 ₫, 350.000 ₫. Bốn đơn còn lại ở các trạng thái khác.
+- **Kỳ vọng** Theo FR-13, doanh thu là 550.000 ₫ và tổng số đơn là 6.
+- **Quan sát** Dashboard hiển thị 1.100.000 ₫ và vẫn đếm đúng 6 đơn. Sau khi hoàn thành đơn đang giao trị giá 600.000 ₫ ở DT-011, giao diện tăng 1.200.000 ₫. Các ID trong bảng là các biểu hiện của cùng một lỗi doanh thu, tương ứng BUG-011 ở HW02.
 
 ## Mẫu chi tiết một lỗi
 

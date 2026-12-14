@@ -2,6 +2,11 @@ HW04 — Git commit log
 
 Lệnh: git log --date=iso-strict --format="%h %ad %s" -- "tests/*.spec.js"
 
+adcbb57 2026-12-14T09:04:40+07:00 test(fr-13): verify fresh order data after dashboard reload
+001b55e 2026-12-14T09:01:43+07:00 test(fr-13): verify dashboard login and role checks in Admin UI
+596221a 2026-12-14T08:58:46+07:00 test(fr-13): verify dashboard refresh after order changes
+e5937a0 2026-12-14T08:56:31+07:00 test(fr-13): cover delivered-count and amount boundaries
+6b9ad08 2026-12-14T08:55:30+07:00 test(fr-13): verify dashboard totals by order status
 41ce482 2026-12-08T22:22:01+07:00 test(fr-08): verify cart clearing and account isolation
 7b7473d 2026-12-08T22:20:40+07:00 test(fr-08): correlate checkout with persisted order history
 e52949c 2026-12-08T22:19:44+07:00 test(fr-08): verify guest checkout and controlled failure behavior
