@@ -22,6 +22,12 @@ whoami
 hostname
 ```
 
+**Lệnh dùng để làm gì**
+
+- `Set-Location -LiteralPath 'D:\Testing\HW04'` chuyển PowerShell vào đúng thư mục bài làm để chạy lệnh theo đường dẫn của repo.
+- `whoami` hiện tên tài khoản Windows đang dùng.
+- `hostname` hiện tên máy đang quay. Hai dòng kết quả dùng để xác minh tác giả trong video.
+
 **Nói**
 
 > Em là Lê Quốc Huy, mã số sinh viên 23120272. Em demo FR-13 Dashboard của Web Admin EShop. Dashboard đếm đơn ở mọi trạng thái và chỉ cộng doanh thu của đơn đã giao. Em sẽ chạy thử trên Chromium, Firefox và WebKit, rồi mở báo cáo của mỗi trình duyệt.
@@ -51,6 +57,11 @@ hostname
 $demoStarted = Get-Date
 npm.cmd run test:fr-13 -- --smoke
 ```
+
+**Lệnh dùng để làm gì**
+
+- `$demoStarted = Get-Date` lưu thời điểm bắt đầu để lát nữa chỉ lấy báo cáo của lượt vừa quay.
+- `npm.cmd run test:fr-13 -- --smoke` chạy đủ 18 ca FR-13 lần lượt trên Chromium, Firefox và WebKit. Dấu `--` chuyển cờ `--smoke` cho runner. Cờ này đưa HTML vào thư mục chạy thử.
 
 2. Quay phần terminal hiện tên trình duyệt và dòng `Running 18 tests`. Khi test đang chạy, chuyển sang Cảnh 4. Sau đó quay lại terminal khi lệnh chạy xong.
 
@@ -88,6 +99,13 @@ foreach ($report in $demoReports) {
     Invoke-Item -LiteralPath $report.FullName
 }
 ```
+
+**Lệnh dùng để làm gì**
+
+- `Get-ChildItem ... -Filter index.html -Recurse -File` tìm các tệp `index.html` trong mọi thư mục con của nơi lưu báo cáo FR-13.
+- `Where-Object` chỉ giữ tệp có thời điểm cập nhật từ `$demoStarted` trở đi. `Sort-Object` sắp theo tên trình duyệt. Kết quả được lưu vào `$demoReports`.
+- `Select-Object ... , FullName` in tên trình duyệt và đường dẫn đầy đủ của từng báo cáo để kiểm tra trước khi mở.
+- `foreach` duyệt từng báo cáo trong `$demoReports`. `Invoke-Item -LiteralPath $report.FullName` mở tệp đó bằng ứng dụng mặc định của Windows cho HTML.
 
 2. Chọn tab có **Project: chromium** ở đầu báo cáo. Chỉ **Run by: 23120272**, thời điểm ISO và các số **All**, **Passed**, **Failed**. Lượt đã kiểm chứng có **18 ca, 8 đạt, 10 không đạt**. Đọc số của lượt đang quay.
 3. Giữ hai tab **Firefox** và **WebKit** để trình chiếu ở Cảnh 7. Nếu chưa thấy cả ba dự án, kiểm tra terminal đã chạy xong và mỗi dự án đã in đường dẫn báo cáo.
