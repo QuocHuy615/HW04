@@ -152,7 +152,7 @@ Lượt cuối dùng script tại `adcbb57`. Playwright tạo HTML trực tiếp
 
 - **Skill** `$eshop-playwright-workflow` hướng dẫn thiết kế, bảo trì và kiểm chứng suite Playwright data-driven. [Định nghĩa skill](../.agents/skills/eshop-playwright-workflow/SKILL.md).
 - **Chức năng demo** FR-13 — Dashboard. Skill đối chiếu 18 ID từ HW02 với JSON test và bằng chứng Playwright, rồi tạo ma trận theo trình duyệt kèm đường dẫn HTML. [Hướng dẫn và kịch bản quay](../agent-skill/README.md).
-- **Video Agent Skill** [Điền URL YouTube sau khi quay.]
+- **Video Agent Skill** [Kiểm chứng FR-13 Dashboard](https://youtu.be/eKWTHavunL0)
 
 ## Phụ lục và liên kết
 
