@@ -66,6 +66,10 @@ npm.cmd run test:fr-13 -- --smoke
 
 **01:55–03:20 · Ảnh cũ và file test**
 
+**Nói khi chuyển cảnh**
+
+> Tiếp theo, em sẽ mở hai ảnh từ các lượt chạy thử để chỉ ra vấn đề của DT-011 khi tải lại Dashboard. Sau đó em sẽ mở code và giải thích hai chỉnh sửa giúp script đọc đúng dữ liệu.
+
 | Làm theo thứ tự | Chỉ trên màn hình | Câu nói gợi ý |
 | --- | --- | --- |
 | 1. Mở [ảnh Chromium ban đầu](../evidence/review/fr-13/chromium-dt-011-initial.png). | Dòng lỗi đọc nội dung phản hồi trong **Errors**. | “Lượt đầu bấm Hoàn thành rồi tải lại quá sớm. Script có thể bắt nhầm lượt tải danh sách cũ và mất phần JSON khi trình duyệt chuyển trang.” |
