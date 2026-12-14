@@ -4,11 +4,13 @@ const { defineConfig } = require('@playwright/test');
 const sandbox = process.env.HW04_SUT_SANDBOX;
 const runAt = process.env.HW04_RUN_AT;
 const feature = process.env.HW04_FEATURE;
+const frontend = process.env.HW04_FRONTEND ?? 'frontend-web';
 const runBy = 'Run by: 23120272';
-const baseURL = 'http://127.0.0.1:5173';
+const port = frontend === 'frontend-admin' ? 5174 : 5173;
+const baseURL = `http://127.0.0.1:${port}`;
 
 if (!sandbox || !runAt || !feature) {
-  throw new Error('Use npm run test:fr-02 or npm run test:fr-08 to start an isolated EShop.');
+  throw new Error('Use npm run test:fr-02, test:fr-08, or test:fr-13 to start an isolated EShop.');
 }
 
 module.exports = defineConfig({
@@ -38,9 +40,9 @@ module.exports = defineConfig({
       timeout: 30_000,
     },
     {
-      command: 'node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort',
-      cwd: path.join(sandbox, 'frontend-web'),
-      url: baseURL + '/login',
+      command: `node node_modules/vite/bin/vite.js --host 127.0.0.1 --port ${port} --strictPort`,
+      cwd: path.join(sandbox, frontend),
+      url: baseURL,
       reuseExistingServer: false,
       timeout: 30_000,
     },

@@ -1,0 +1,33 @@
+{
+  "accounts": {
+    "admin": { "name": "HW04 Dashboard Admin", "password": "Dashboard123!", "role": "admin" },
+    "buyerOne": { "name": "HW04 Dashboard Buyer One", "password": "Dashboard123!", "role": "user" },
+    "buyerTwo": { "name": "HW04 Dashboard Buyer Two", "password": "Dashboard123!", "role": "user" }
+  },
+  "orderSets": {
+    "mixed": [
+      { "key": "delivered-first", "owner": "buyerOne", "status": "delivered", "amount": 200000 },
+      { "key": "delivered-second", "owner": "buyerTwo", "status": "delivered", "amount": 350000 },
+      { "key": "pending", "owner": "buyerOne", "status": "pending", "amount": 400000 },
+      { "key": "confirmed", "owner": "buyerOne", "status": "confirmed", "amount": 500000 },
+      { "key": "shipping", "owner": "buyerTwo", "status": "shipping", "amount": 600000 },
+      { "key": "canceled", "owner": "buyerOne", "status": "canceled", "amount": 700000 }
+    ],
+    "pending": [{ "owner": "buyerOne", "status": "pending", "amount": 250000 }],
+    "confirmed": [{ "owner": "buyerOne", "status": "confirmed", "amount": 300000 }],
+    "shipping": [{ "owner": "buyerOne", "status": "shipping", "amount": 350000 }],
+    "canceled": [{ "owner": "buyerOne", "status": "canceled", "amount": 400000 }],
+    "deliveredTwoOwners": [
+      { "owner": "buyerOne", "status": "delivered", "amount": 200000 },
+      { "owner": "buyerTwo", "status": "delivered", "amount": 350000 }
+    ]
+  },
+  "domainCases": [
+    { "id": "C-FR13-DT-001", "title": "Đếm mọi đơn và chỉ cộng doanh thu các đơn đã giao", "orderSet": "mixed" },
+    { "id": "C-FR13-DT-002", "title": "Đơn chờ xác nhận có trong số đơn và không tính doanh thu", "orderSet": "pending" },
+    { "id": "C-FR13-DT-003", "title": "Đơn đã xác nhận có trong số đơn và không tính doanh thu", "orderSet": "confirmed" },
+    { "id": "C-FR13-DT-004", "title": "Đơn đang giao có trong số đơn và không tính doanh thu", "orderSet": "shipping" },
+    { "id": "C-FR13-DT-005", "title": "Đơn đã hủy có trong số đơn và không tính doanh thu", "orderSet": "canceled" },
+    { "id": "C-FR13-DT-006", "title": "Tổng doanh thu gộp đúng hai người mua", "orderSet": "deliveredTwoOwners" }
+  ]
+}

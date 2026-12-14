@@ -10,10 +10,12 @@ const browsers = ['chromium', 'firefox', 'webkit'];
 const features = {
   'fr-02': { spec: 'tests/fr-02-login.spec.js', casePrefix: 'A-FR02' },
   'fr-08': { spec: 'tests/fr-08-checkout.spec.js', casePrefix: 'B-FR08' },
+  'fr-13': { spec: 'tests/fr-13-dashboard.spec.js', casePrefix: 'C-FR13', frontend: 'frontend-admin' },
 };
 const [feature, ...args] = process.argv.slice(2);
-if (!Object.hasOwn(features, feature)) throw new Error('Select fr-02 or fr-08.');
+if (!Object.hasOwn(features, feature)) throw new Error(`Select one of: ${Object.keys(features).join(', ')}.`);
 const suite = features[feature];
+const frontend = suite.frontend ?? 'frontend-web';
 const { values: { smoke, case: caseId }, positionals: requested } = parseArgs({
   args,
   options: { smoke: { type: 'boolean' }, case: { type: 'string' } },
@@ -28,7 +30,7 @@ if (caseId && (!smoke || !new RegExp(`^${suite.casePrefix}-(DT|BVA|DIAG)-\\d{3}$
 
 const components = {
   backend: ['server.js', 'database.js', 'package.json'],
-  'frontend-web': ['index.html', 'package.json', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'src', 'public'],
+  [frontend]: ['index.html', 'package.json', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'src', 'public'],
 };
 
 for (const component of Object.keys(components)) {
@@ -73,6 +75,7 @@ for (const browser of requested.length ? requested : browsers) {
       env: {
         ...process.env,
         HW04_FEATURE: feature.toUpperCase(),
+        HW04_FRONTEND: frontend,
         HW04_SUT_SANDBOX: sandbox,
         HW04_RUN_AT: runAt,
         HW04_TEST_OUTPUT: raw,

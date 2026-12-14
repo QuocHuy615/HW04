@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "test:fr-02": "node scripts/run-fr-02.js",
-    "test:fr-08": "node scripts/run-feature.js fr-08"
+    "test:fr-08": "node scripts/run-feature.js fr-08",
+    "test:fr-13": "node scripts/run-feature.js fr-13"
   },
   "engines": { "node": ">=22.13.0" },
   "devDependencies": { "@playwright/test": "1.65.1" }
