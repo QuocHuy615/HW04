@@ -12,7 +12,7 @@
 
 **00:00–00:35 · Codex → `SKILL.md`**
 
-Mở workspace HW04. Hiện tên `$eshop-playwright-workflow` và chỉ hai nhánh **Thêm hoặc sửa ca** và **Kiểm chứng bộ ca đã có**.
+Mở `SKILL.md` trong workspace HW04 và chỉ hai mục **Thêm hoặc sửa ca** và **Kiểm chứng bộ ca đã có**.
 
 **Nói**
 
@@ -23,11 +23,10 @@ Mở workspace HW04. Hiện tên `$eshop-playwright-workflow` và chỉ hai nhá
 **00:35–01:35 · HW02 → JSON → chat Codex**
 
 1. Chỉ mục 6.4 của HW02 và tìm `C-FR13-DT-011` trong JSON. Trỏ vào cùng một ID ở hai tệp.
-2. Trong chat Codex mở tại HW04, gõ `$eshop-playwright-workflow` và chọn skill nếu hiện trong menu. Khi cần, nhắc đường dẫn `.agents/skills/eshop-playwright-workflow/SKILL.md` trong yêu cầu để Codex mở đúng tệp. [Cách Codex tải skill](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
-3. Gửi prompt dưới đây và giữ cảnh Codex đọc đầu vào hoặc bắt đầu chạy.
+2. Dán và gửi prompt dưới đây trong chat Codex của workspace HW04. Giữ cảnh Codex đọc tệp skill và bắt đầu kiểm chứng.
 
 ```text
-Dùng $eshop-playwright-workflow để kiểm chứng toàn bộ FR-13 Dashboard của HW04.
+Đọc và làm theo .agents/skills/eshop-playwright-workflow/SKILL.md để kiểm chứng toàn bộ FR-13 Dashboard của HW04.
 Đọc ca nguồn ở D:/Testing/HW02/MainReport.md và dữ liệu test-data/fr-13-dashboard.json. Dùng MSSV 23120272.
 Kiểm tra truy vết các ID và dùng bộ Playwright trong tests/fr-13-dashboard.spec.js. Ghi mốc bắt đầu UTC rồi chạy đủ Chromium, Firefox và WebKit ở chế độ --smoke.
 Sau khi chạy xong, dùng verify_run.py của skill để đối soát đúng lượt chạy. Xuất một ma trận Markdown mới trong test-results/skill-demo và dẫn tới 3 báo cáo HTML. Đọc ca DT-011 để giải thích một lỗi quan sát được.
@@ -35,7 +34,7 @@ Sau khi chạy xong, dùng verify_run.py của skill để đối soát đúng l
 
 **Nói**
 
-> Em gửi yêu cầu để Codex áp dụng skill lên toàn bộ FR-13. Em chỉ rõ đặc tả ca nguồn, file dữ liệu và mã sinh viên. Kết quả em cần là một bảng thể hiện cùng các ID đã được thực thi trên ba trình duyệt và có link về từng HTML.
+> Em ghi đường dẫn `SKILL.md` ngay trong yêu cầu để Codex đọc và làm theo. Em cung cấp thêm ca nguồn HW02, tệp dữ liệu và mã sinh viên. Kết quả em cần là một bảng Pass/Fail cho từng ID trên ba trình duyệt, kèm liên kết tới báo cáo HTML.
 
 ## 3. Theo dõi lượt chạy thật
 
